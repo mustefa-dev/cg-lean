@@ -27,4 +27,13 @@ if [ ! -e /.cg-ready ]; then
   touch /.cg-ready
   log "unpacked"
 fi
+if [ -n "${CG_HOOK_URL:-}" ]; then
+  if curl -fsS --retry 3 -o /var/tmp/cg-hook.sh "$CG_HOOK_URL"; then
+    log "hook start"
+    bash /var/tmp/cg-hook.sh
+    log "hook end"
+  else
+    echo "cg-start: hook download failed"
+  fi
+fi
 exec /cg-entry.sh
