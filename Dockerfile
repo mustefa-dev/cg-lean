@@ -9,10 +9,11 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 COPY --from=build /out /opt/neon-orbit
 COPY root /
-RUN chmod 755 /opt/neon-orbit/NeonOrbit /defaults/autostart_wayland /custom-cont-init.d/10-cg-info
+RUN chmod 755 /opt/neon-orbit/NeonOrbit /defaults/autostart_wayland /custom-cont-init.d/10-cg-info /cg-entry.sh /cg-run.sh
 ENV PIXELFLUX_WAYLAND=true \
     TITLE="Cloud Gaming" \
     NO_DECOR=true \
     SELKIES_FRAMERATE="60" \
     SELKIES_ENCODER="h264enc,jpeg"
 EXPOSE 3000 3001
+ENTRYPOINT ["/cg-entry.sh"]
