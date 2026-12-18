@@ -27,4 +27,4 @@ if [ ! -e /.cg-ready ]; then
   touch /.cg-ready
   log "unpacked"
 fi
-exec /init
+exec /cg-entry.sh
