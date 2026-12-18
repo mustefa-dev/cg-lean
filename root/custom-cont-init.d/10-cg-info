@@ -1,0 +1,7 @@
+#!/bin/bash
+echo "cg-info: up $(date +%s)"
+echo "cg-info: dri [$(ls /dev/dri 2>/dev/null | tr '\n' ' ')]"
+echo "cg-info: nvidia nodes $(ls /dev | grep -c '^nvidia')"
+echo "cg-info: gpu $(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader 2>&1 | head -1)"
+echo "cg-info: uinput $([ -e /dev/uinput ] && echo yes || echo no)"
+echo "cg-info: cpus $(nproc) mem $(free -g | awk '/Mem:/{print $2}')G"
