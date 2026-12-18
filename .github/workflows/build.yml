@@ -3,6 +3,9 @@ name: lean-image
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - starter/**
+      - .github/workflows/starter.yml
 
 permissions:
   contents: read
